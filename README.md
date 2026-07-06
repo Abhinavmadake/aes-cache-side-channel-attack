@@ -1,10 +1,10 @@
-# 🔐 AES Cache Side-Channel Attack Simulation
+# AES Cache Side-Channel Attack Simulation
 
 A cycle-accurate simulation of a **Flush+Reload** cache timing side-channel attack on AES encryption, built using the [gem5](https://www.gem5.org/) architectural simulator. The attack exploits T-table lookup patterns to recover a full **128-bit AES secret key** by observing cache hit/miss latency differentials.
 
 ---
 
-## 📌 Overview
+## Overview
 
 AES implementations that use **lookup tables (T-tables)** are vulnerable to cache-based side-channel attacks. When the CPU accesses a T-table entry during encryption, it leaves a footprint in the cache. An attacker who can flush the cache and measure reload times can determine *which* table entries were accessed — and from that, recover the secret key.
 
@@ -31,7 +31,7 @@ This project demonstrates the attack end-to-end:
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 The simulation runs on **gem5** in **Syscall Emulation (SE)** mode with the following microarchitectural configuration:
 
@@ -48,7 +48,7 @@ The simulation runs on **gem5** in **Syscall Emulation (SE)** mode with the foll
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 aes-cache-side-channel-attack/
@@ -65,7 +65,7 @@ aes-cache-side-channel-attack/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -103,7 +103,7 @@ grep -E "dcache.demand(Hits|Misses|MissRate)" m5out/stats.txt
 
 ---
 
-## 📊 Results
+## Results
 
 The attack successfully recovers all **16 bytes** of the 128-bit AES key:
 
@@ -137,7 +137,7 @@ The timing differential between cache **hits** (~few cycles) and **misses** (~10
 
 ---
 
-## 🔬 How It Works (Technical Detail)
+## How It Works (Technical Detail)
 
 ### T-Table Vulnerability
 
@@ -174,7 +174,7 @@ if ((t2 - t1) < threshold)  // Cache hit detected!
 
 ---
 
-## 🛡️ Mitigations
+## Mitigations
 
 This project demonstrates *why* the following defenses exist:
 
@@ -187,7 +187,7 @@ This project demonstrates *why* the following defenses exist:
 
 ---
 
-## 📚 References
+## References
 
 - Bernstein, D.J. (2005). *Cache-timing attacks on AES* — [Paper](https://cr.yp.to/antiforgery/cachetiming-20050414.pdf)
 - Yarom, Y. & Falkner, K. (2014). *FLUSH+RELOAD: A High Resolution, Low Noise, L3 Cache Side-Channel Attack* — [Paper](https://eprint.iacr.org/2013/448.pdf)
@@ -195,6 +195,6 @@ This project demonstrates *why* the following defenses exist:
 
 ---
 
-## 📄 License
+## License
 
 This project is for **educational and research purposes only**. The attack code is a proof-of-concept to demonstrate microarchitectural vulnerabilities and should not be used for malicious purposes.
