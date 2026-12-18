@@ -47,7 +47,7 @@ ct[j] = S[a[j]] ^ k10[j]          =>   a[j] = Sinv[ ct[j] ^ k10[j] ]
 
 where `a[j]` is the last-round input byte and `S` is the public AES S-box. The
 table index actually looked up is `a[j]`, which lands in `Te4` cache line
-`a[j] >> 4` (16 bytes per 64-byte line, so 16 lines for the 256 entries).
+`a[j] >> 4` (16 four-byte entries per 64-byte line, so 16 lines for the 256 entries).
 
 The attack, per encryption:
 
