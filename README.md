@@ -76,8 +76,9 @@ this survive a few misread lines. See [Why counting](#why-counting-and-not-hard-
 
 Toolchain here is a static x86-64 Linux binary cross-compiled on an arm64 Mac
 with `zig cc`. Any x86-64 C compiler that emits a static Linux binary works;
-`-static` is required for gem5 SE mode and `-O0` keeps the timing-sensitive
-loads from being reordered away.
+`-static` is required for gem5 SE mode. The results below come from `-O0` builds,
+which keep the compiled code in source order. An `-O2` build also works on
+TimingSimpleCPU (25/25 keys, 0 misreads), with lower cycle counts.
 
 ```bash
 # default attacker: real T-table AES victim
